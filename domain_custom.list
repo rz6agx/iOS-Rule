@@ -6,8 +6,7 @@
 # Назначение: кастомные домены, включаемые вручную
 
 # --- Доменные суффиксы ---
-DOMAIN-SUFFIX,cloudflare-ech.com
-DOMAIN-SUFFIX,rutracker.org
+DOMAIN,rutracker.org
 DOMAIN-SUFFIX,abook-club.ru
 DOMAIN-SUFFIX,crunchyroll.com
 DOMAIN-SUFFIX,facebook.com
