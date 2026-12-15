@@ -5,10 +5,8 @@
 # UPDATED: 2026-04-28
 # Назначение: кастомные домены, включаемые вручную
 
-# --- Домены ---
-DOMAIN,rutracker.org
-
-# --- Доменные суффиксы ---  
+# --- Доменные суффиксы ---
+DOMAIN-SUFFIX,rutracker.org
 DOMAIN-SUFFIX,abook-club.ru
 DOMAIN-SUFFIX,crunchyroll.com
 DOMAIN-SUFFIX,facebook.com
