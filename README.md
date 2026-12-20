@@ -1,40 +1,52 @@
 # iOS-Rule
 
-Наборы доменных правил для Shadowrocket. В `example.conf` перечисленные сервисы направляются через `PROXY`; остальной трафик завершает `FINAL,DIRECT`. Конфигурация работает в режиме IPv4-only.
+Domain rule sets for Shadowrocket. The services listed in `example.conf` are routed through `PROXY`; unmatched traffic goes to `FINAL,DIRECT`. The configuration is IPv4-only.
 
-## Списки правил
+## Rule sets
 
-Все ссылки используют фактический регистр имён файлов в этом репозитории.
+The links below use the exact filename casing in this repository.
 
-| Файл | Назначение | Raw URL |
+| File | Purpose | Raw URL |
 |---|---|---|
-| `Claude.list` | Claude и Anthropic | [Claude.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Claude.list) |
-| `Copilot.list` | Microsoft Copilot и связанные хосты Bing | [Copilot.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Copilot.list) |
+| `Claude.list` | Claude and Anthropic | [Claude.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Claude.list) |
+| `Copilot.list` | Microsoft Copilot and related Bing hosts | [Copilot.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Copilot.list) |
 | `Discord.list` | Discord | [Discord.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Discord.list) |
-| `Gemini.list` | Хосты приложения Gemini, перечисленные Google | [Gemini.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Gemini.list) |
-| `Grok.list` | Grok и xAI | [Grok.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Grok.list) |
+| `Gemini.list` | Gemini app hosts listed by Google | [Gemini.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Gemini.list) |
+| `Grok.list` | Grok and xAI | [Grok.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Grok.list) |
 | `Instagram.list` | Instagram | [Instagram.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Instagram.list) |
-| `OpenAI.list` | OpenAI и ChatGPT | [OpenAI.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/OpenAI.list) |
+| `OpenAI.list` | OpenAI and ChatGPT | [OpenAI.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/OpenAI.list) |
 | `Telegram.list` | Telegram, IPv4 only | [Telegram.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Telegram.list) |
 | `Twitter.list` | Twitter / X | [Twitter.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Twitter.list) |
 | `Whatsapp.list` | WhatsApp | [Whatsapp.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Whatsapp.list) |
 | `Youtube.list` | YouTube | [Youtube.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Youtube.list) |
-| `domain_custom.list` | Пользовательские домены | [domain_custom.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/domain_custom.list) |
+| `domain_custom.list` | Custom domains | [domain_custom.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/domain_custom.list) |
 
-## Использование
+## Usage
 
-В Shadowrocket добавьте raw URL нужного `.list` как `RULE-SET` и назначьте действие `PROXY`. Для полной конфигурации импортируйте [`example.conf`](https://raw.githubusercontent.com/rz6agx/iOS-Rule/refs/heads/main/example.conf). Последнее правило `FINAL,DIRECT` отправляет напрямую трафик, который не совпал с предыдущими правилами.
+To import the full configuration into Shadowrocket:
 
-Поскольку в конфигурации указан `ipv6 = false`, rule-наборы содержат только IPv4 CIDR. IPv6-префиксы в списки не добавляются.
+1. Open Shadowrocket and go to **Config**.
+2. Tap **+** and paste this raw URL:
 
-## Обновление Telegram IPv4 CIDR
+   ```text
+   https://raw.githubusercontent.com/rz6agx/iOS-Rule/refs/heads/main/example.conf
+   ```
 
-Перед обновлением откройте официальный [список CIDR Telegram](https://core.telegram.org/resources/cidr.txt), сохраните дату сверки и сравните IPv4-префиксы с `Telegram.list`. В файл добавляются только IPv4-строки в формате `IP-CIDR,<prefix>,no-resolve`. IPv6-префиксы пропускаются согласно IPv4-only настройке проекта. После обновления проверьте уникальность и валидность CIDR.
+3. Select the imported configuration and enable it.
+4. To update it later, long-press `example.conf` in the list and tap **Update**. Auto-Update can be enabled in the configuration settings.
 
-## Источники и проверка
+To use an individual rule set, add its raw URL in Shadowrocket as a `RULE-SET` and assign it to `PROXY`. The final `FINAL,DIRECT` rule sends traffic that did not match earlier rules directly.
 
-В начале каждого `.list` указаны дата и время правки, часовой пояс и источник. Для официальных списков они сопровождаются `VERIFICATION.md`. Сторонний upstream служит источником сравнения и не гарантирует, что каждый адрес эксклюзивно принадлежит одному сервису.
+The configuration sets `ipv6 = false`, so rule sets include IPv4 CIDRs only. IPv6 prefixes are intentionally excluded.
 
-## Лицензия и источники
+## Updating Telegram IPv4 CIDRs
 
-Проект использует правила из `blackmatrix7/ios_rule_script`; источник указан в заголовках списков. Для этих данных применима GPL-2.0. См. [LICENSE](LICENSE) и [официальный текст GNU GPL v2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
+Before updating, check Telegram's [official CIDR list](https://core.telegram.org/resources/cidr.txt), record the verification date, and compare its IPv4 prefixes with `Telegram.list`. Add IPv4 entries using `IP-CIDR,<prefix>,no-resolve`. Skip IPv6 prefixes to keep the repository IPv4-only. Check the resulting CIDRs for validity and duplicates.
+
+## Sources and verification
+
+Each `.list` starts with its edit date and time, timezone, and source. Official-source checks are recorded in `VERIFICATION.md`. Third-party upstream lists are used as comparison sources; they do not guarantee that each address belongs exclusively to one service.
+
+## License and attribution
+
+Some rule data is derived from `blackmatrix7/ios_rule_script`; sources are listed in the rule headers. The applicable license for this data is GPL-2.0. See [LICENSE](LICENSE) and the [GNU GPL v2 text](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
