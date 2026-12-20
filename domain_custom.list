@@ -1,13 +1,10 @@
-# domain_custom.list — для Shadowrocket / репо rz6agx/iOS‑Rule  
-# NAME: Domain custom list  
-# AUTHOR: rz6agx  
-# REPO: https://github.com/rz6agx/iOS-Rule/  
-# UPDATED: 2026-04-28
-# Назначение: кастомные домены, включаемые вручную
+# Кастомные домены
+# Updated: 2026-12-20 19:16 UTC+03:00
+# Source: пользовательский список; отдельные источники нужно подтверждать у владельца
+# IPv4-only rule set.
 
-# --- Доменные суффиксы ---
-DOMAIN-SUFFIX,rutracker.cc
 DOMAIN,rutracker.org
+DOMAIN-SUFFIX,rutracker.cc
 DOMAIN-SUFFIX,abook-club.ru
 DOMAIN-SUFFIX,crunchyroll.com
 DOMAIN-SUFFIX,facebook.com
@@ -19,7 +16,7 @@ DOMAIN-SUFFIX,meduza.io
 DOMAIN-SUFFIX,medium.com
 DOMAIN-SUFFIX,habr.com
 DOMAIN-SUFFIX,sora.com
-DOMAIN-SUFFIX,jetbrans.com
+DOMAIN-SUFFIX,jetbrains.com
 DOMAIN-SUFFIX,chess.com
 DOMAIN-SUFFIX,myheritage.com
 DOMAIN-SUFFIX,4pda.to

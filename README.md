@@ -1,100 +1,40 @@
 # iOS-Rule
-This repository contains various rule sets for **ShadowRocket** and other proxy tools, designed to help bypass censorship and improve internet access on iOS devices. The rule sets are configured for services like **Google Gemini**, **YouTube**, and other commonly blocked resources.
 
-## How to Use
-To use the rules in ShadowRocket, you need to add the raw URL of the list files directly into the application settings. ShadowRocket requires raw URLs to correctly fetch and update rule sets from GitHub.
+Наборы доменных правил для Shadowrocket. В `example.conf` перечисленные сервисы направляются через `PROXY`; остальной трафик завершает `FINAL,DIRECT`. Конфигурация работает в режиме IPv4-only.
 
-### Example of using the rules:
-1. Open **ShadowRocket** on your iOS device.
-2. Go to **Configuration** > **Rule Sets**.
-3. Add the raw URL of the rule file you want to use (such as the Gemini.list or YouTube.list) in the following format:
+## Списки правил
 
-  - **Gemini rule list**:
-  ```https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Gemini.list```
+Все ссылки используют фактический регистр имён файлов в этом репозитории.
 
-  - **YouTube rule list**:
-  ```https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/YouTube.list```
+| Файл | Назначение | Raw URL |
+|---|---|---|
+| `Claude.list` | Claude и Anthropic | [Claude.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Claude.list) |
+| `Copilot.list` | Microsoft Copilot и связанные хосты Bing | [Copilot.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Copilot.list) |
+| `Discord.list` | Discord | [Discord.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Discord.list) |
+| `Gemini.list` | Хосты приложения Gemini, перечисленные Google | [Gemini.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Gemini.list) |
+| `Grok.list` | Grok и xAI | [Grok.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Grok.list) |
+| `Instagram.list` | Instagram | [Instagram.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Instagram.list) |
+| `OpenAI.list` | OpenAI и ChatGPT | [OpenAI.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/OpenAI.list) |
+| `Telegram.list` | Telegram, IPv4 only | [Telegram.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Telegram.list) |
+| `Twitter.list` | Twitter / X | [Twitter.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Twitter.list) |
+| `Whatsapp.list` | WhatsApp | [Whatsapp.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Whatsapp.list) |
+| `Youtube.list` | YouTube | [Youtube.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Youtube.list) |
+| `domain_custom.list` | Пользовательские домены | [domain_custom.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/domain_custom.list) |
 
-4. Make sure the URL is in the **raw format** (it should start with https://raw.githubusercontent.com/ and end with .list).
-5. **Important**: In your **ShadowRocket** configuration, make sure the last rule is `DIRECT`. This rule ensures that all other domains that are **not listed in the rule sets** will bypass the proxy and go directly through your regular internet connection. Only domains included in the rule sets will be routed through the proxy.
+## Использование
 
-### Example of Configuration:
-Here's an example configuration for ShadowRocket:
-```
-RULE-SET, https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Gemini.list, PROXY
-RULE-SET, https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/YouTube.list, PROXY
-FINAL, DIRECT
-```
+В Shadowrocket добавьте raw URL нужного `.list` как `RULE-SET` и назначьте действие `PROXY`. Для полной конфигурации импортируйте [`example.conf`](https://raw.githubusercontent.com/rz6agx/iOS-Rule/refs/heads/main/example.conf). Последнее правило `FINAL,DIRECT` отправляет напрямую трафик, который не совпал с предыдущими правилами.
 
+Поскольку в конфигурации указан `ipv6 = false`, rule-наборы содержат только IPv4 CIDR. IPv6-префиксы в списки не добавляются.
 
-### Why use the raw URL?
-**ShadowRocket** requires raw URLs because they provide plain text files without the HTML formatting, which is necessary for the app to parse and use the rule lists properly. If you use the regular GitHub URL (e.g., https://github.com/rz6agx/iOS-Rule/blob/main/Gemini.list), ShadowRocket will not be able to correctly load the rules, as it will fetch an HTML page instead of the raw text file.
+## Обновление Telegram IPv4 CIDR
 
-## Available Rule Lists
-- Gemini.list: Rules for bypassing censorship for Google Gemini services.
-- YouTube.list: Rules for bypassing restrictions on YouTube and related services.
-- Other rule sets: Additional lists will be added over time.
+Перед обновлением откройте официальный [список CIDR Telegram](https://core.telegram.org/resources/cidr.txt), сохраните дату сверки и сравните IPv4-префиксы с `Telegram.list`. В файл добавляются только IPv4-строки в формате `IP-CIDR,<prefix>,no-resolve`. IPv6-префиксы пропускаются согласно IPv4-only настройке проекта. После обновления проверьте уникальность и валидность CIDR.
 
-## Example Configuration File
-We have prepared a complete configuration file (`example.conf`) for ShadowRocket, which includes multiple rule sets and general settings. You can use this file as a template for your own configuration.
+## Источники и проверка
 
-### Content of `example.conf`:
-```conf
-[General]
-ipv6 = false
-bypass-system = true
-skip-proxy = 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, localhost, *.local
-bypass-tun = 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, localhost, *.local
-dns-server = https://1.1.1.1/dns-query, https://8.8.8.8/dns-query
+В начале каждого `.list` указаны дата и время правки, часовой пояс и источник. Для официальных списков они сопровождаются `VERIFICATION.md`. Сторонний upstream служит источником сравнения и не гарантирует, что каждый адрес эксклюзивно принадлежит одному сервису.
 
-[Rule]
-RULE-SET,https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/domain_custom.list,PROXY
-RULE-SET,https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Copilot.list,PROXY
-RULE-SET,https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Instagram.list,PROXY
-RULE-SET,https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/OpenAI.list,PROXY
-RULE-SET,https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Youtube.list,PROXY
-RULE-SET,https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Gemini.list,PROXY
+## Лицензия и источники
 
-FINAL,DIRECT
-
-[Host]
-localhost = 127.0.0.1
-```
-
-### How to Use `example.conf`
-
-1. Import the configuration into Shadowrocket:
-   - Open Shadowrocket  
-   - Go to **Config**  
-   - Tap the **+** button
-   - Paste:  
-     `https://raw.githubusercontent.com/rz6agx/iOS-Rule/refs/heads/main/example.conf`
-
-2. Select the imported configuration and enable it.
-
-3. Update the configuration:
-   - Long-press `example.conf` in the list  
-   - Tap **Update**
-
-4. (Optional) Enable Auto-Update in configuration settings.
-
-### Key Features of `example.conf`:
-- General Settings:
-  - Disables IPv6 (ipv6 = false).
-  - Bypasses system proxy settings (bypass-system = true).
-  - Skips proxy for local networks and Apple services (skip-proxy and bypass-tun).
-  - Uses DNS servers (https://1.1.1.1/dns-query, https://8.8.8.8/dns-query).
-
-- Rule Sets:
-  - Loads multiple rule sets from this repository (e.g., domain_custom.list, Copilot.list, Instagram.list, etc.).
-  - Routes traffic for specified domains through the proxy (PROXY).
-  - Ensures all other traffic goes directly (FINAL,DIRECT).
-
-- Host Settings:
-  - Maps localhost to 127.0.0.1.
-
-## Special Thanks
-We would like to extend our special thanks to GitHub user **[blackmatrix7](https://github.com/blackmatrix7)** for their incredible work on the rule lists available at [ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule). Their contributions have been invaluable in creating and maintaining high-quality rule sets for tools like **ShadowRocket**.
-
-### License
-This repository is licensed under the MIT License. See the LICENSE file for details.
+Проект использует правила из `blackmatrix7/ios_rule_script`; источник указан в заголовках списков. Для этих данных применима GPL-2.0. См. [LICENSE](LICENSE) и [официальный текст GNU GPL v2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).

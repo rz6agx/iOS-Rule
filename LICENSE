@@ -1,0 +1,9 @@
+SPDX-License-Identifier: GPL-2.0-only
+
+This repository includes rule data derived from blackmatrix7/ios_rule_script.
+The project is distributed under GNU General Public License, version 2 only.
+
+The complete license text is available at:
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+Upstream project: https://github.com/blackmatrix7/ios_rule_script

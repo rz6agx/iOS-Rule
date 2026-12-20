@@ -1,24 +1,20 @@
-# Copilot.list — для Shadowrocket / репо rz6agx/iOS‑Rule  
-# Источники:  
-#   - https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Shadowrocket/Copilot  
-#   - Azure IP Ranges & Service Tags JSON (Microsoft)  [oai_citation:0‡microsoft.com](https://www.microsoft.com/en-us/download/details.aspx?id=56519&utm_source=chatgpt.com)  
-#   - Netify — Copilot domains и IPs  [oai_citation:1‡netify.ai](https://www.netify.ai/resources/applications/copilot)  
-# Дата обновления: 2025-11-19
+# Copilot — Microsoft Copilot
+# Updated: 2026-12-20 19:16 UTC+03:00
+# Source: https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Shadowrocket/Copilot
+# IPv4-only rule set.
 
-# --- Доменные суффиксы ---  
-DOMAIN-SUFFIX,api.microsoftapp.net  
-DOMAIN-SUFFIX,bing-shopping.microsoft-falcon.io  
-
-# --- Точные домены ---  
-DOMAIN,api.msn.com  
-DOMAIN,assets.msn.com  
-DOMAIN,copilot.microsoft.com  
-DOMAIN,gateway.bingviz.microsoft.net  
-DOMAIN,gateway.bingviz.microsoftapp.net  
-DOMAIN,in.appcenter.ms  
-DOMAIN,location.microsoft.com  
-DOMAIN,odc.officeapps.live.com  
-DOMAIN,r.bing.com  
-DOMAIN,self.events.data.microsoft.com  
-DOMAIN,services.bingapis.com  
+DOMAIN,api.msn.com
+DOMAIN,assets.msn.com
+DOMAIN,copilot.microsoft.com
+DOMAIN,gateway.bingviz.microsoft.net
+DOMAIN,gateway.bingviz.microsoftapp.net
+DOMAIN,in.appcenter.ms
+DOMAIN,location.microsoft.com
+DOMAIN,odc.officeapps.live.com
+DOMAIN,r.bing.com
+DOMAIN,self.events.data.microsoft.com
+DOMAIN,services.bingapis.com
 DOMAIN,www.bing.com
+DOMAIN-SUFFIX,api.microsoftapp.net
+DOMAIN-SUFFIX,bing-shopping.microsoft-falcon.io
+DOMAIN-SUFFIX,edgeservices.bing.com

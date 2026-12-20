@@ -1,23 +1,9 @@
-# WhatsApp.list — для Shadowrocket / репо rz6agx/iOS‑Rule  
-# Источники:  
-#   - IP‑lookup.org — Whatsapp.com диапазоны  [oai_citation:0‡IP Lookup](https://www.ip-lookup.org/location/Whatsapp.com)  
-#   - NetworksDB — WhatsApp Inc сеть  [oai_citation:1‡networksdb.io](https://networksdb.io/network/whatsappinc)  
-#   - IPIP — диапазон 66.111.49.0/24 для AS11917 (WHATSAPP)  [oai_citation:2‡whois.ipip.net](https://whois.ipip.net/AS11917/66.111.49.0/24)  
-#   - DNS AAAA запись WhatsApp.com для IPv6  [oai_citation:3‡IP Lookup](https://www.ip-lookup.org/dns-lookup/Whatsapp.com)  
-# Дата обновления: 2025-11-19  
+# WhatsApp
+# Updated: 2026-12-20 19:16 UTC+03:00
+# Source: https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Shadowrocket/Whatsapp
+# IPv4-only rule set.
 
-# --- Доменные суффиксы ---  
-DOMAIN-SUFFIX,whatsapp.com  
-DOMAIN-SUFFIX,whatsapp.net  
-DOMAIN-SUFFIX,chat.whatsapp.com  
-DOMAIN-SUFFIX,mmg.whatsapp.com  
-
-# --- Точные домены ---  
-DOMAIN,web.whatsapp.com  
-DOMAIN,api.whatsapp.com  
-DOMAIN,wa.me  
-DOMAIN,pps.whatsapp.net  
-DOMAIN,crashlogs.whatsapp.net  
-DOMAIN,graph.whatsapp.com  
-DOMAIN,G.whatsapp.net  
-DOMAIN,V.whatsapp.com  
+DOMAIN,graph.facebook.com
+DOMAIN-SUFFIX,whatsapp.biz
+DOMAIN-SUFFIX,whatsapp.com
+DOMAIN-SUFFIX,whatsapp.net

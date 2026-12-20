@@ -1,27 +1,37 @@
-# OpenAI.list — для Shadowrocket / репо rz6agx/iOS‑Rule  
-# Источники:  
-#   - Рекомендации OpenAI по allowlist доменов ChatGPT / OpenAI  [oai_citation:0‡OpenAI Help Center](https://help.openai.com/en/articles/9247338)  
-#   - ipranges (OpenAI / GPTBot) проект lord‑alfred  [oai_citation:1‡GitHub](https://github.com/lord-alfred/ipranges)  
-#   - Информация о диапазоне openai.com через Cloudflare  [oai_citation:2‡IP Lookup](https://www.ip-lookup.org/location/Openai.com)  
-# Дата обновления: 2025-11-19  
+# OpenAI / ChatGPT — официальные сетевые рекомендации
+# Updated: 2026-12-20 19:16 UTC+03:00
+# Source: https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps
+# IPv4-only rule set.
 
-# --- Доменные суффиксы ---  
-DOMAIN-SUFFIX,openai.com  
-DOMAIN-SUFFIX,auth.openai.com  
-DOMAIN-SUFFIX,chat.openai.com  
-DOMAIN-SUFFIX,featuregates.org  
-DOMAIN-SUFFIX,intercom.io  
-DOMAIN-SUFFIX,intercomcdn.com  
-DOMAIN-SUFFIX,oaistatic.com  
-DOMAIN-SUFFIX,oaiusercontent.com  
-DOMAIN-SUFFIX,statsig.com  
-DOMAIN-SUFFIX,statsigapi.net  
-DOMAIN-SUFFIX,chatgpt.com  
-DOMAIN-SUFFIX,ct.sendgrid.net  
-
-# --- Точные домены ---  
-DOMAIN,auth0.openai.com  
-DOMAIN,setup.auth.openai.com  
-DOMAIN,desktop.chat.openai.com  
-DOMAIN,ios.chat.openai.com  
 DOMAIN,android.chat.openai.com
+DOMAIN,auth0.openai.com
+DOMAIN,cdn.openaimerge.com
+DOMAIN,cdn.platform.openai.com
+DOMAIN,cdn.workos.com
+DOMAIN,challenges.cloudflare.com
+DOMAIN,chat.openai.com
+DOMAIN,desktop.chat.openai.com
+DOMAIN,forwarder.workos.com
+DOMAIN,frontend-apps-multi-region.workos.com
+DOMAIN,humb.apple.com
+DOMAIN,images.workoscdn.com
+DOMAIN,ios.chat.openai.com
+DOMAIN,js.intercomcdn.com
+DOMAIN,js.stripe.com
+DOMAIN,o207216.ingest.sentry.io
+DOMAIN,o33249.ingest.sentry.io
+DOMAIN,rum.browser-intake-datadoghq.com
+DOMAIN,setup.auth.openai.com
+DOMAIN,setup.workos.com
+DOMAIN,tcr9i.chat.openai.com
+DOMAIN,workos.imgix.net
+DOMAIN,ws.chatgpt.com
+DOMAIN-SUFFIX,auth.openai.com
+DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,ct.sendgrid.net
+DOMAIN-SUFFIX,intercom.io
+DOMAIN-SUFFIX,intercomcdn.com
+DOMAIN-SUFFIX,oaistatic.com
+DOMAIN-SUFFIX,oaiusercontent.com
+DOMAIN-SUFFIX,oaistatsig.com
+DOMAIN-SUFFIX,openai.com

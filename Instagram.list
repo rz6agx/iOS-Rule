@@ -1,18 +1,13 @@
-# Instagram.list — для Shadowrocket / репо rz6agx/iOS‑Rule  
-# Источники:  
-#   - instagram.com и поддомены  
-#   - публичные IP‑данные Instagram / Facebook CDN / хостинга  
-#   - данные с ip‑трекеров и WHOIS  
-# Дата обновления: 2025-11-19  
+# Instagram
+# Updated: 2026-12-20 19:16 UTC+03:00
+# Source: https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Shadowrocket/Instagram
+# IPv4-only rule set.
 
-# --- Доменные суффиксы ---  
-DOMAIN-SUFFIX,instagram.com  
-DOMAIN-SUFFIX,cdninstagram.com  
-DOMAIN-SUFFIX,facebook.com  # часть ресурсов Instagram может идти через Facebook CDN  
-
-# --- Точные домены ---  
-DOMAIN,i.instagram.com  
-DOMAIN,graph.instagram.com  
-DOMAIN,api.instagram.com  
-DOMAIN,help.instagram.com  
+DOMAIN,i.instagram.com
+DOMAIN,graph.instagram.com
+DOMAIN,api.instagram.com
+DOMAIN,help.instagram.com
 DOMAIN,platform.instagram.com
+DOMAIN-SUFFIX,cdninstagram.com
+DOMAIN-SUFFIX,instagram.com
+DOMAIN-SUFFIX,instagr.am
