@@ -21,6 +21,8 @@ The links below use the exact filename casing in this repository.
 | `Youtube.list` | YouTube | [Youtube.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Youtube.list) |
 | `domain_custom.list` | Custom domains | [domain_custom.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/domain_custom.list) |
 
+The example.conf profile includes only the rule sets selected for the example configuration. The remaining lists are available for individual use and can be added to a custom configuration as needed.
+
 ## Usage
 
 To import the full configuration into Shadowrocket:
