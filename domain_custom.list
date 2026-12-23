@@ -4,6 +4,7 @@
 # IPv4-only rule set.
 
 DOMAIN,rutracker.org
+DOMAIN,feeds.bbci.co.uk
 DOMAIN-SUFFIX,rutracker.cc
 DOMAIN-SUFFIX,abook-club.ru
 DOMAIN-SUFFIX,crunchyroll.com
