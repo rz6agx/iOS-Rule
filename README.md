@@ -21,11 +21,11 @@ The links below use the exact filename casing in this repository.
 | `Youtube.list` | YouTube | [Youtube.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Youtube.list) |
 | `domain_custom.list` | Custom domains | [domain_custom.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/domain_custom.list) |
 
-The example.conf profile includes only the rule sets selected for the example configuration. The remaining lists are available for individual use and can be added to a custom configuration as needed.
+The `example.conf` profile includes only the rule sets selected for the example configuration; `Discord.list` and `Whatsapp.list` are available for individual use and can be added to a custom configuration as needed.
 
 ## Usage
 
-To import the full configuration into Shadowrocket:
+To import the example configuration into Shadowrocket:
 
 1. Open Shadowrocket and go to **Config**.
 2. Tap **+** and paste this raw URL:
@@ -36,6 +36,8 @@ To import the full configuration into Shadowrocket:
 
 3. Select the imported configuration and enable it.
 4. To update it later, long-press `example.conf` in the list and tap **Update**. Auto-Update can be enabled in the configuration settings.
+
+Rules in `example.conf` use Shadowrocket's built-in `PROXY` policy; no separate `[Proxy]` or `[Proxy Group]` section is required in the file.
 
 To use an individual rule set, add its raw URL in Shadowrocket as a `RULE-SET` and assign it to `PROXY`. The final `FINAL,DIRECT` rule sends traffic that did not match earlier rules directly.
 
@@ -51,4 +53,6 @@ Each `.list` starts with its edit date and time, timezone, and source. Official-
 
 ## License and attribution
 
-Some rule data is derived from `blackmatrix7/ios_rule_script`; sources are listed in the rule headers. The applicable license for this data is GPL-2.0. See [LICENSE](LICENSE) and the [GNU GPL v2 text](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
+SPDX-License-Identifier: GPL-2.0-only
+
+Some rule data is derived from [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script); sources are listed in the rule headers. The applicable license is GPL-2.0-only. See [LICENSE](LICENSE) for the full text and the [GNU GPL v2 text](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).

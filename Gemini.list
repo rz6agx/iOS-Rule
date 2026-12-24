@@ -1,6 +1,8 @@
-# Gemini — хосты из официальных настроек firewall Google
-# Updated: 2026-12-20 19:16 UTC+03:00
+# Gemini — hosts from official Google firewall settings
+# Updated: 2026-12-24 09:23 UTC+03:00
 # Source: https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/gemini-app-firewall-settings
+# Note: the broad googleapis.com suffix is intentional: exact *.googleapis.com
+# hosts did not provide working Gemini access on mobile devices.
 # IPv4-only rule set.
 
 DOMAIN-SUFFIX,googleapis.com
