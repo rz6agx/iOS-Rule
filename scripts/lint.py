@@ -126,15 +126,96 @@ for path in files:
 
 config = ROOT / 'example.conf'
 conf = config.read_text(encoding='utf-8')
-urls = re.findall(r'RULE-SET,(https?://[^,]+),', conf)
-refs = [Path(urlparse(url).path).name for url in urls]
+refs = []
 seen_refs = set()
-for name in refs:
-    if name not in seen_files:
-        errors.append(f'example.conf: missing referenced rule file {name}')
-    if name in seen_refs:
-        errors.append(f'example.conf: duplicate RULE-SET reference {name}')
-    seen_refs.add(name)
+for line_number, line in enumerate(conf.splitlines(), 1):
+    stripped = line.strip()
+    if not stripped or stripped.startswith('#'):
+        continue
+    fields = [part.strip() for part in stripped.split(',')]
+    if fields[0] != 'RULE-SET':
+        continue
+    if len(fields) != 3:
+        errors.append(
+            f'example.conf:{line_number}: expected 3 RULE-SET fields, got {len(fields)}'
+        )
+        continue
+    if not fields[1] or not fields[2]:
+        errors.append(f'example.conf:{line_number}: missing RULE-SET URL or policy')
+        continue
+
+    url = fields[1]
+    try:
+        parsed = urlparse(url)
+    except ValueError as exc:
+        errors.append(f'example.conf:{line_number}: invalid RULE-SET URL ({exc})')
+        continue
+
+    if parsed.scheme != 'https':
+        errors.append(f'example.conf:{line_number}: RULE-SET URL must use https')
+        continue
+    if parsed.netloc != 'raw.githubusercontent.com':
+        errors.append(
+            f'example.conf:{line_number}: RULE-SET URL host must be raw.githubusercontent.com'
+        )
+        continue
+    if parsed.params or parsed.query or parsed.fragment or any(
+        delimiter in url for delimiter in '?#;'
+    ):
+        errors.append(
+            f'example.conf:{line_number}: RULE-SET URL must not contain '
+            'params, query, or fragment'
+        )
+        continue
+    if '%' in parsed.path:
+        errors.append(
+            f'example.conf:{line_number}: RULE-SET URL must not contain '
+            'URL-encoded path characters'
+        )
+        continue
+
+    segments = parsed.path.split('/')
+    if len(segments) != 5 or segments[0] != '':
+        errors.append(
+            f'example.conf:{line_number}: RULE-SET URL path must be '
+            '/rz6agx/iOS-Rule/main/<FILENAME.list>'
+        )
+        continue
+    if segments[1] != 'rz6agx' or segments[2] != 'iOS-Rule':
+        errors.append(
+            f'example.conf:{line_number}: RULE-SET repository must be rz6agx/iOS-Rule'
+        )
+        continue
+    if segments[3] != 'main':
+        errors.append(f'example.conf:{line_number}: RULE-SET branch must be main')
+        continue
+
+    filename = segments[4]
+    if not filename or filename in {'.', '..'} or '\\' in filename:
+        errors.append(
+            f'example.conf:{line_number}: invalid RULE-SET filename {filename!r}'
+        )
+        continue
+    expected_url = (
+        f'https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/{filename}'
+    )
+    if url != expected_url:
+        errors.append(
+            f'example.conf:{line_number}: malformed RULE-SET URL {url!r}'
+        )
+        continue
+
+    if filename in seen_refs:
+        errors.append(
+            f'example.conf:{line_number}: duplicate RULE-SET reference {filename}'
+        )
+    seen_refs.add(filename)
+    if filename not in seen_files:
+        errors.append(
+            f'example.conf:{line_number}: missing referenced rule file {filename}'
+        )
+        continue
+    refs.append(filename)
 
 readme = (ROOT / 'README.md').read_text(encoding='utf-8')
 for name in sorted(seen_files):
