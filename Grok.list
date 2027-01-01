@@ -1,7 +1,11 @@
 # Grok — xAI service
-# Updated: 2026-12-24 09:23 UTC+03:00
-# Source: https://x.ai/grok and https://status.x.ai/grok-com
+# Updated: 2027-01-01 10:00 UTC+03:00
+# Source: https://x.ai/grok and https://status.x.ai/grok-com; v2fly/domain-list-community data/xai (grok.x.com, grokbot.com, grokipedia.com); official Grok sign-in domains doc (grokusercontent.com, auth.grokusercontent.com)
 # IPv4-only rule set.
 
-DOMAIN-SUFFIX,x.ai
+DOMAIN,grok.x.com
 DOMAIN-SUFFIX,grok.com
+DOMAIN-SUFFIX,grokbot.com
+DOMAIN-SUFFIX,grokipedia.com
+DOMAIN-SUFFIX,grokusercontent.com
+DOMAIN-SUFFIX,x.ai

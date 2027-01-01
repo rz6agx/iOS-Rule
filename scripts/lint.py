@@ -118,7 +118,7 @@ for path in files:
     for number, value in exact_rules:
         for suffix in sorted(suffix_rules):
             if value == suffix or value.endswith('.' + suffix):
-                notes.append(
+                errors.append(
                     f'{path.name}:{number}: DOMAIN,{value} is shadowed by '
                     f'DOMAIN-SUFFIX,{suffix} in the same list'
                 )

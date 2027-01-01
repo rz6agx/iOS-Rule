@@ -1,5 +1,5 @@
 # Gemini — hosts from official Google firewall settings
-# Updated: 2026-12-27 21:07 UTC+03:00
+# Updated: 2027-01-01 10:00 UTC+03:00
 # Source: https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/gemini-app-firewall-settings
 # Note: the broad googleapis.com suffix is intentional: exact *.googleapis.com
 # hosts did not provide working Gemini access on mobile devices.
@@ -13,15 +13,12 @@ DOMAIN,ogs.google.com
 DOMAIN,www.google.com
 DOMAIN,apis.google.com
 DOMAIN,waa-pa.clients6.google.com
-DOMAIN,i.ytimg.com
-DOMAIN,yt3.ggpht.com
 DOMAIN,lh3.googleusercontent.com
 DOMAIN,maps.gstatic.com
 DOMAIN,lh3.google.com
 DOMAIN,ogads-pa.clients6.google.com
 DOMAIN,csp.withgoogle.com
 DOMAIN,www.googletagmanager.com
-DOMAIN,www.youtube.com
 DOMAIN,fonts.gstatic.com
 DOMAIN,static.doubleclick.net
 DOMAIN,www.gstatic.com

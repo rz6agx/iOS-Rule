@@ -2,6 +2,8 @@
 
 Domain rule sets for Shadowrocket. The services listed in `example.conf` are routed through `PROXY`; unmatched traffic goes to `FINAL,DIRECT`. The configuration is IPv4-only.
 
+This is a personal rule set maintained for the owner, family and friends; outside use is a fork or an edit after import.
+
 ## Rule sets
 
 The links below use the exact filename casing in this repository.
@@ -12,7 +14,7 @@ The links below use the exact filename casing in this repository.
 | `Copilot.list` | Microsoft Copilot and related Bing hosts | [Copilot.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Copilot.list) |
 | `Discord.list` | Discord | [Discord.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Discord.list) |
 | `Gemini.list` | Gemini app hosts listed by Google | [Gemini.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Gemini.list) |
-| `Grok.list` | Grok and xAI | [Grok.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Grok.list) |
+| `Grok.list` | Grok, xAI, grok.x.com, grokbot.com, grokipedia.com and grokusercontent.com | [Grok.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Grok.list) |
 | `Instagram.list` | Instagram | [Instagram.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Instagram.list) |
 | `OpenAI.list` | OpenAI and ChatGPT | [OpenAI.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/OpenAI.list) |
 | `Telegram.list` | Telegram, IPv4 only | [Telegram.list](https://raw.githubusercontent.com/rz6agx/iOS-Rule/main/Telegram.list) |

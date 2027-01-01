@@ -1,12 +1,8 @@
 # YouTube
-# Updated: 2026-12-20 19:16 UTC+03:00
+# Updated: 2027-01-01 10:00 UTC+03:00
 # Source: https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Shadowrocket/YouTube
 # IPv4-only rule set.
 
-DOMAIN,m.youtube.com
-DOMAIN,studio.youtube.com
-DOMAIN,accounts.youtube.com
-DOMAIN,manifest.googlevideo.com
 DOMAIN-SUFFIX,youtube.com
 DOMAIN-SUFFIX,youtube-nocookie.com
 DOMAIN-SUFFIX,youtu.be
